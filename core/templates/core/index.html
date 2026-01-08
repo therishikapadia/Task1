@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotes Scraper Viewer</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .tags { font-style: italic; color: #666; }
+        .author-link { color: #007bff; text-decoration: none; }
+        .author-link:hover { text-decoration: underline; }
+        .pagination { margin-top: 20px; text-align: center; }
+        .pagination a, .pagination span { padding: 8px 12px; margin: 0 4px; border: 1px solid #ddd; text-decoration: none; color: #333; }
+        .pagination a:hover { background-color: #f4f4f4; }
+        .pagination .current { background-color: #007bff; color: white; border-color: #007bff; }
+    </style>
+</head>
+<body>
+    <h1>Scraped Quotes Data</h1>
+    <p>Showing data from <strong>quotes.xlsx</strong></p>
+    
+    {% if page_obj %}
+    <p>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} (Total: {{ page_obj.paginator.count }} quotes)</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Quote</th>
+                <th>Author</th>
+                <th>Tags</th>
+                <th>Profile</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for quote in page_obj %}
+            <tr>
+                <td>"{{ quote.quote }}"</td>
+                <td>{{ quote.author }}</td>
+                <td class="tags">{{ quote.tags }}</td>
+                <td><a href="{{ quote.author_profile }}" target="_blank" class="author-link">View Author</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page=1">First</a>
+            <a href="?page={{ page_obj.previous_page_number }}">Previous</a>
+        {% endif %}
+        
+        <span class="current">Page {{ page_obj.number }}</span>
+        
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">Next</a>
+            <a href="?page={{ page_obj.paginator.num_pages }}">Last</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No data found. Please run the scraping script first.</p>
+    {% endif %}
+</body>
+</html>
